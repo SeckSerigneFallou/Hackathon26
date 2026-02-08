@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign Up | Octopick-up</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+body {
+  font-family: Poppins;
+  background: url("./joinsignup.jpg") center / cover fixed no-repeat;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.auth-box {
+  background: white;
+  padding: 3rem;
+  border-radius: 25px;
+  width: 380px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  text-align: center;
+}
+.auth-box h1 { margin-bottom: 1.5rem; }
+.auth-box input { width: 100%; padding: 0.8rem; margin: 0.5rem 0; border-radius: 15px; border: 1px solid #ccc; width: 300px;}
+.auth-box button {
+  background: #2dd4bf;
+  color: #062f3f;
+  border: none;
+  padding: 0.9rem;
+  width: 100%;
+  border-radius: 20px;
+  font-weight: 600;
+  margin-top: 1rem;
+  cursor: pointer;
+}
+.auth-box a { display: block; margin-top: 1rem; color: #0a4f6e; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="auth-box">
+  <h1>Join Octopick-up 🐙</h1>
+  <input id="name" placeholder="Full name">
+  <input id="email" placeholder="Email">
+  <input id="beach" placeholder="Closest beach">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="signup()">Create Account</button>
+  <a href="login.html">Already have an account? Login</a>
+</div>
+
+<script>
+function signup() {
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const beach = document.getElementById('beach').value.trim();
+  const password = document.getElementById('password').value;
+
+  if (!name || !email || !beach || !password) return alert("Fill all fields");
+
+  let users = JSON.parse(localStorage.getItem('users')) || [];
+
+  // Check if email exists
+  if (users.find(u => u.email === email)) return alert("Email already registered");
+
+  // Add new user
+  users.push({ name, email, beach, password, sessions: [] });
+  localStorage.setItem('users', JSON.stringify(users));
+  localStorage.setItem('currentUser', email);
+
+  window.location.href = "dashboard.html";
+}
+</script>
+</body>
+</html>

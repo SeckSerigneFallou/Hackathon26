@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Octopick-up – Beach Cleanup Game</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --deep-blue: #0a4f6e;
+  --blue: #5ecad6;
+  --coral: #ff7f50;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ===== BODY ===== */
+body {
+  min-height: 100vh;
+  background: url("./sea-back.jpg") center / cover fixed no-repeat;
+  color: white;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 3rem;
+  background: rgba(10, 79, 110, 0.9);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo img {
+  height: 55px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: var(--coral);
+}
+
+.nav-cta {
+  background: var(--coral);
+  color: white;
+  padding: 0.5rem 1.4rem;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* ===== PAGE CONTENT ===== */
+.page-content {
+  min-height: calc(100vh - 90px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+/* ================= GAME CARD ================= */
+.game-container {
+  width: 900px;
+  max-width: 95%;
+  height: 600px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  border-radius: 28px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* HEADER */
+.game-header {
+  padding: 1rem 1.5rem;
+  background: rgba(255,255,255,0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stats {
+  display: flex;
+  gap: 1.5rem;
+  font-weight: 600;
+}
+
+/* GAME AREA */
+.game-area {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  cursor: crosshair;
+}
+
+/* TRASH */
+.trash {
+  position: absolute;
+  cursor: pointer;
+  user-select: none;
+  animation: floatDown linear;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35));
+}
+
+.trash:hover {
+  transform: scale(1.2);
+}
+
+@keyframes floatDown {
+  from { transform: translateY(-60px); }
+  to { transform: translateY(700px); }
+}
+
+/* FOOTER */
+.game-footer {
+  padding: 1rem;
+  background: rgba(255,255,255,0.15);
+  text-align: center;
+}
+
+button {
+  background: var(--coral);
+  border: none;
+  padding: 0.7rem 1.6rem;
+  border-radius: 25px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">
+    <img src="./logo1.png" alt="Octopick-up logo">
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="game.html">Game</a></li>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="community.html">Community</a></li>
+    <li><a href="aboutus.html">About Us</a></li>
+    <li><a href="Contact Us.html">Contact us</a></li>
+  </ul>
+
+  <a href="login.html" class="nav-cta">Login</a>
+</nav>
+
+<!-- PAGE CONTENT -->
+<div class="page-content">
+
+  <div class="game-container">
+
+    <div class="game-header">
+      <h2>🌊 Beach Cleanup Rush</h2>
+      <div class="stats">
+        <div>🧹 Score: <span id="score">0</span></div>
+        <div>⏱ Time: <span id="time">30</span>s</div>
+      </div>
+    </div>
+
+    <div class="game-area" id="gameArea"></div>
+
+    <div class="game-footer">
+      <button id="startBtn">Start Game</button>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+const gameArea = document.getElementById("gameArea");
+const scoreEl = document.getElementById("score");
+const timeEl = document.getElementById("time");
+const startBtn = document.getElementById("startBtn");
+
+const trashItems = [
+  { icon: "🧴", points: 1 },
+  { icon: "🥤", points: 1 },
+  { icon: "🍾", points: 1 },
+  { icon: "🛍️", points: 1 },
+  { icon: "🧃", points: 1 },
+  { icon: "🪫", points: 2 },
+  { icon: "🪢", points: 2 },
+  { icon: "🚬", points: 2 },
+  { icon: "🧪", points: 3 },
+  { icon: "💎", points: 5 }
+];
+
+let score = 0;
+let timeLeft = 30;
+let gameInterval;
+let spawnInterval;
+let playing = false;
+
+function spawnTrash() {
+  const trash = document.createElement("div");
+  trash.classList.add("trash");
+
+  const item = trashItems[Math.floor(Math.random() * trashItems.length)];
+  trash.innerText = item.icon;
+
+  trash.style.fontSize = (Math.random() * 1.8 + 1.6) + "rem";
+  trash.style.left = Math.random() * (gameArea.clientWidth - 60) + "px";
+
+  const duration = Math.random() * 3 + 3.5;
+  trash.style.animationDuration = duration + "s";
+
+  trash.onclick = () => {
+    score += item.points;
+    scoreEl.innerText = score;
+    trash.style.opacity = "0";
+    trash.style.transform = "scale(1.4)";
+    setTimeout(() => trash.remove(), 150);
+  };
+
+  gameArea.appendChild(trash);
+  setTimeout(() => trash.remove(), duration * 1000);
+}
+
+function startGame() {
+  if (playing) return;
+
+  playing = true;
+  score = 0;
+  timeLeft = 30;
+  scoreEl.innerText = score;
+  timeEl.innerText = timeLeft;
+  gameArea.innerHTML = "";
+
+  spawnInterval = setInterval(spawnTrash, 800);
+  gameInterval = setInterval(() => {
+    timeLeft--;
+    timeEl.innerText = timeLeft;
+    if (timeLeft <= 0) endGame();
+  }, 1000);
+}
+
+function endGame() {
+  playing = false;
+  clearInterval(gameInterval);
+  clearInterval(spawnInterval);
+  gameArea.innerHTML = "";
+  alert(`🌍 Time's up!\nYou collected ${score} trash items!\nEvery action counts 💙`);
+}
+
+startBtn.addEventListener("click", startGame);
+</script>
+
+</body>
+</html>

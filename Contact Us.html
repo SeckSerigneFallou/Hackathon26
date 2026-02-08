@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Octopick-up – Contact Us</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue: #5ecad6;
+      --deep-blue: #0a4f6e;
+      --coral: #ff7f50;
+      --sand: #f4f9f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: url("./sea-about.jpg") center / cover fixed no-repeat;
+      color: var(--deep-blue);
+      min-height: 100vh;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      background: rgba(10, 79, 110, 0.9);
+    }
+
+    .logo img {
+      height: 55px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* CONTACT LAYOUT */
+    .contact-wrapper {
+      max-width: 1100px;
+      margin: 4rem auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      padding: 0 2rem;
+    }
+
+    .contact-text h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-text p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .info-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      margin-bottom: 1rem;
+    }
+
+    /* FORM */
+    .contact-form {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 25px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    .contact-form h2 {
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      margin-bottom: 1rem;
+      border-radius: 15px;
+      border: 1px solid #ccc;
+    }
+
+    .contact-form button {
+      background: var(--coral);
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 25px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 900px) {
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="logo">
+      <img src="./logo1.png" alt="Octopick-up">
+    </div>
+    <ul class="nav-links">
+      <li><a href="game.html">Game</a></li>
+	  <li><a href="index.html">Home</a></li>
+      <li><a href="community.html">Community</a></li>
+	  <li><a href="aboutus.html">About Us</a></li>
+	  <li><a href="Contact Us.html">Contact us</a></li>
+    </ul>
+  </nav>
+
+  <main class="contact-wrapper">
+
+    <section class="contact-text">
+      <h1>Let’s protect the ocean together</h1>
+      <p>
+        Whether you want to organize a cleanup, partner with us,
+        or simply ask a question, we’d love to hear from you.
+      </p>
+
+      <div class="info-card">
+        <strong>Email:</strong> hello@octopickup.org
+      </div>
+      <div class="info-card">
+		<strong>Based in:</strong> United Kingdom
+      </div>
+      <div class="info-card">
+        <strong>Partnerships:</strong> NGOs, schools, local communities
+      </div>
+    </section>
+
+    <section class="contact-form">
+      <h2>Send us a message</h2>
+
+      <input type="text" placeholder="Your name" />
+      <input type="email" placeholder="Your email" />
+      <textarea rows="5" placeholder="Your message"></textarea>
+
+      <button>Send Message</button>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Octopick-up – Contact Us
+  </footer>
+
+</body>
+</html>
